@@ -24,16 +24,18 @@ Non Blocking I/O enables asynchronous communication. While **PUBLISH** to transm
 2. Gateway will output a communication log into RAM simultaneously, display the log and you should be able to understand MQTT-SN protocol more easily.    
 
 ## Create Linux Client    
-step1. in Home Directory, download library from Github    
-`$ git clone https://github.com/ty4tw/AsyncMQTT-SN.git`    
+step1. in Home Directory, download library from Github   
+ 
+    $ git clone https://github.com/ty4tw/AsyncMQTT-SN.git  
     
 in AsyncMQTT-SN/AsyncClient/src, you can find the source code Application.cpp and the library you need for AsyncMQTT-SN/AsyncClient/src/lib    
      
 step2. compile Application.cpp    
-`$ cd AsyncMQTT-SN/AsyncClient`   
+    $ cd AsyncMQTT-SN/AsyncClient 
     
-if there is no error, copy the Client program.    
-`$ make install`    
+if there is no error, copy the Client program.   
+   
+    $ make install   
     
 execution module TomyAsyncClient is then copied to Home Directory.    
     
