@@ -38,8 +38,7 @@ if there is no error, copy the Client program.
 execution module TomyAsyncClient is then copied to Home Directory.    
     
 step3. execute on Client    
-`$ cd`    
-`$ ./TomyAsyncClient`    
+`$ cd<br/> $ ./TomyAsyncClient`    
 
 At this point, Gateway is not ready so nothing actually happened. However if use wireshark to monitor, you can see that SEARCHGW messages have been sent over UDP.    
 You can also uncomment line 66 and 67 of MqttsnClientApp.h and compile again. This will get you standard output of the message which was sent over UDP.   
