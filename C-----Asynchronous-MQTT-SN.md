@@ -1,0 +1,28 @@
+## Let's try MQTT-SN !
+
+MQTT, a lightweight, easy to implement protocol for M2M, has been getting a lot of attention lately.   
+Because of the TCP/IP that MQTT uses, keeping session  is required.    
+In order to minimize battery consumption of a client device,  **CONNECT** whenever PUBLISHI is required.  
+On the other hand, MQTT-SN works over sessionless protocol such as UDP,  CPU can be put to sleep to save power when there is no communication.    
+MQTT-SN can be tried out easily, let me introduce you to a library.    
+One of the most famous MQTT libraries is the **Paho** Library. However the one we will see here has a different design concept than Paho’s.     
+Paho provides primitive and general functions, whereas this library provides **application framework and MQTT-SN gateway** for a specific purpose of the MQTT-SN client.    
+**PUBLISH** along is enough to create an client application, no need to code SUBSCRIBE, SERCHGW, GWINFO, CONNECT and REGISTER.   
+Non Block I/O enables asynchronous communication. While **PUBLISH** to transmit data, at the same time the subscribed  topic got executed when PUBLISH takes place. This also works on Arduino Ethernet (Flash 30KB, RAM 2KB) and Arduino with XBee as well.    
+## Things you need: 
+* Linux machine and the C ++ development environment
+* Arduino Ethernet Rev3 and the Arduino IDE (1.6.4)    
+
+## Things to create:    
+* Clients over UDP, one for Linux and the other is for Aruduino.
+* MQTT-SN Gateway over UDP    
+    
+## Test content:    
+* Arduino client SUBSCRIBE to topic xxxx/onoff/arduino for turning on/off the LED light. When PUBLISH takes place with the boolean value, the LED light turns on/off. And topic xxxx/onoff/linux with False/True PUBLISH alternately.
+* Linux client SUBSCRIBE to topic xxxx/onoff/linux for turning on/off LED light. Whenever PUBLISH with the boolean value, result in standard output “ON” or “OFF”.  With topic xxxx/onoff/arduino, PUBLISH alternately with True/False.
+* Gateway takes these topics, converts between MQTT and MQTT-SN , realy between client and broker.     
+  
+1. From the set-up, LED light on Arduino will flash, and Linux client will be ON/OFF and print out accordingly.    
+2. Gateway will produce a connection log simultaneously, display the log and you should be able to understand MQTT-SN protocol more easily.    
+
+
