@@ -133,6 +133,7 @@ Next block defines the function for interruption. The block is for Arduino.
 
 
 Next block defines initial function of the application.    
+    
     /*------------------------------------------------------
      *            setup() function
      *------------------------------------------------------*/
