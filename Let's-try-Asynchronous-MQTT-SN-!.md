@@ -27,4 +27,9 @@ Non Block I/O enables asynchronous communication. While **PUBLISH** to transmit 
 step1. in Home Directory, download library from Github    
 `$ git clone https://github.com/ty4tw/AsyncMQTT-SN.git`    
     
-in AsyncMQTT-SN/AsyncClient/src, you can find the source code Application.cpp and the library you need for AsyncMQTT-SN/AsyncClient/src/lib
+in AsyncMQTT-SN/AsyncClient/src, you can find the source code Application.cpp and the library you need for AsyncMQTT-SN/AsyncClient/src/lib    
+     
+step2. compile Application.cpp    
+`$ cd AsyncMQTT-SN/AsyncClient'    
+`$ make`    
+
