@@ -44,4 +44,4 @@ step3. execute on Client
 At this point, Gateway is not ready so nothing actually happened. However if use wireshark to monitor, you can see that SEARCHGW messages have been sent over UDP.    
 You can also uncomment line 66 and 67 of MqttsnClientApp.h and compile again. This will get you standard output of the message which was sent over UDP.   
      
-![](https://github.com/ty4tw/wikiDoc/blob/master/SERCHGW.png)
+![](https://qiita-image-store.s3.amazonaws.com/0/41752/c4b262bb-36f4-aa96-0b2e-59bcd62272e5.png)
