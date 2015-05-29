@@ -20,17 +20,18 @@ Non Blocking I/O enables asynchronous communication. While **PUBLISH** to transm
 * Linux client SUBSCRIBE to topic xxxx/onoff/linux for turning on/off LED light. Whenever PUBLISH with the boolean value, result in standard output “ON” or “OFF”.  With topic xxxx/onoff/arduino, PUBLISH alternately with True/False.
 * Gateway takes these topics, converts between MQTT and MQTT-SN , realy between client and broker.     
   
-1. From the set-up, LED light on Arduino will flash, and Linux client will be ON/OFF and print out accordingly.    
+>1. From the set-up, LED light on Arduino will flash, and Linux client will be ON/OFF and print out accordingly.    
 2. Gateway will output a communication log into RAM simultaneously, display the log and you should be able to understand MQTT-SN protocol more easily.    
 
 ## Create Linux Client    
-step1. in Home Directory, download library from Github   
+### step1. in Home Directory, download library from Github   
  
     $ git clone https://github.com/ty4tw/AsyncMQTT-SN.git  
     
 in AsyncMQTT-SN/AsyncClient/src, you can find the source code Application.cpp and the library you need for AsyncMQTT-SN/AsyncClient/src/lib    
      
-step2. compile Application.cpp    
+### step2. compile Application.cpp   
+ 
     $ cd AsyncMQTT-SN/AsyncClient 
     
 if there is no error, copy the Client program.   
@@ -39,7 +40,7 @@ if there is no error, copy the Client program.
     
 execution module TomyAsyncClient is then copied to Home Directory.    
     
-step3. execute on Client   
+### step3. execute on Client   
   
     $ cd
     $ ./TomyAsyncClient        
