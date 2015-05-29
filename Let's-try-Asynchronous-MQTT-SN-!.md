@@ -21,6 +21,6 @@ Non Block I/O enables asynchronous communication. While **PUBLISH** to transmit 
 * Gateway takes these topics, converts between MQTT and MQTT-SN , realy between client and broker.     
   
 1. From the set-up, LED light on Arduino will flash, and Linux client will be ON/OFF and print out accordingly.    
-2. Gateway will produce a connection log simultaneously, display the log and you should be able to understand MQTT-SN protocol more easily.    
+2. Gateway will output a communication log into RAM simultaneously, display the log and you should be able to understand MQTT-SN protocol more easily.    
 
 
