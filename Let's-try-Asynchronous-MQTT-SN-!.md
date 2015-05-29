@@ -30,6 +30,16 @@ step1. in Home Directory, download library from Github
 in AsyncMQTT-SN/AsyncClient/src, you can find the source code Application.cpp and the library you need for AsyncMQTT-SN/AsyncClient/src/lib    
      
 step2. compile Application.cpp    
-`$ cd AsyncMQTT-SN/AsyncClient'    
-`$ make`    
+`$ cd AsyncMQTT-SN/AsyncClient`   
+    
+if there is no error, copy the Client program.    
+`$ make install`    
+    
+execution module TomyAsyncClient is then copied to Home Directory.    
+    
+step3. execute on Client    
+`$ cd`    
+`$ ./TomyAsyncClient`    
 
+At this point, Gateway is not ready so nothing actually happened. However if use wireshark to monitor, you can see that SEARCHGW messages have been sent over UDP.    
+You can also uncomment line 68 and 69 of MqttsnClientApp.h and compile again. This will get you standard output of the message which was sent over UDP.    
