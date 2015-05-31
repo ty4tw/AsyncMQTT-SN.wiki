@@ -1,6 +1,8 @@
 ## Client Application Framework    
-First block is a declaration part.    
-All client applications have same codes.
+Create the Gateway - [Let's try Asynchronous MQTT-SN ! Part 3]
+Before starting, let me briefly introduce the application structure. Structure is the same for Linux and Arduino.
+
+First comes the declaration block, same as most applications.    
     
     #ifdef ARDUINO`
     #include <lib/MqttsnClientApp.h>
@@ -22,7 +24,12 @@ All client applications have same codes.
     using namespace tomyAsyncClient;
     extern MqttsnClient* theClient;      
     
-Next block sets configuration parameters for XBee and UDP.    
+Next block is to prepare configuration parameters related to UDP and Xbee, and to set up MQTT-SN.     
+For Client with Linux, IP addresses are obtained through DHCP server. In case of Arduino, MAC addresses and IP addresses must be explicitly set up.    
+Since SERCHGW, GWINFO, ADVERTISE messages will be broascasted, so we also need to specify Multicast IP address and Port No. Here we use the same values as with The Client and Gateway.    
+To set up MQTT-SN, I use KeepAlive to specify PINGREQ transmission interval in seconds.    
+If you want Will Messages, you can use WillTopic or WillMessage to specify character strings. Otherwise, use 0. “” null character cannot be used.    
+To set up for XBee, go to line 43 in MqttsnClentApp.h, and Comment Out ‘#define NETWORK_UDP’, this will lead you to the set-up.
 
     /*============================================
      *
@@ -67,15 +74,20 @@ Next block sets configuration parameters for XBee and UDP.
     };
     #endif
 
-Next block declares the topic string constant.    
+Next block is to define Topics that will be used in the application.    
+You should replace the XXXX accordingly. The Broker we will be using is **test.mosquitto.org**. Topics are shared by all users, so try not to overlap with others.   
 
     /*------------------------------------------------------
      *             Create Topic
      *------------------------------------------------------*/
-    const char* topic1 = "ty4tw@github/onoff/arduino";
-    const char* topic2 = "ty4tw@github/onoff/linux";    
+    const char* topic1 = "xxxx/onoff/arduino";
+    const char* topic2 = "xxxx/onoff/linux";    
 
-Next block      
+Next block define tasks, which are activated periodically, as functions.    
+Function format is: void func(void), multiple tasks are allowed.    
+PUBLISH(Topic*,Payload*,QoS) can be put within a task. 
+Payload is the Class of binary data transmitted by PUBLISH messages. The format uses subset of MessagePack to compress data. Below shows how this is done:
+ 
 
     /*------------------------------------------------------
      *             Tasks invoked by Timer
@@ -85,7 +97,7 @@ Next block
 
     void task1(void){
         printf("TASK1 invoked\n");
-        Payload* pl = new Payload(10);
+        Payload* pl = new Payload(10);  // This payload is deleted by PublishManager.
         onoffFlg = !onoffFlg;
         pl->set_bool(onoffFlg);
         PUBLISH(topic2,pl,2);
@@ -95,6 +107,10 @@ Next block
         printf("TASK2 invoked\n");
     }
 
+
+Time intervals for the above tasks to be executed are set in seconds. 
+Task1 has 2 seconds, task 2 has 20 seconds interval between executions.     
+
     /*---------------  List of task invoked by Timer ------------*/
 
     TASK_LIST = {//TASK( const char* topic, executing duration in second),
@@ -102,8 +118,12 @@ Next block
                  TASK(task2,20),
                  END_OF_TASK_LIST
                 };
+    
 
-Next block defines     
+Define functions to be executed when the subscribed Topic is PUBLISHed. Use SUBSCRIBE_LIST to link Topics and Functions, specify QoS to PUBLISH.    
+Multiple functions are allowed.
+INDICATOR_ON(bool), SUBSCRIBE_LIST, SUB and END_OF_SUBSCRIBE_LIST are all Macro.
+tomyAsyncClient:: (from Payload) must be used in case of Arduino.    
 
     /*------------------------------------------------------
      *       Tasks invoked by PUBLISH command Packet
@@ -122,8 +142,9 @@ Next block defines
                       END_OF_SUBSCRIBE_LIST
                      };
 
-Next block defines the function for interruption. The block is for Arduino.  
-  
+    
+Next block define functions for interruption process and initialization. For our test, there is no need to do this.    
+
     /*------------------------------------------------------
      *            Tasks invoked by INT0 interruption
      *------------------------------------------------------*/
@@ -140,4 +161,8 @@ Next block defines initial function of the application.
      void setup(void){
 
      }
+
+    
+That is all we need for Client Application. Library will take care of the rest.    
+Declare TASK_LIST and SUBSCRIBE_LIST, and we are done!    
 
