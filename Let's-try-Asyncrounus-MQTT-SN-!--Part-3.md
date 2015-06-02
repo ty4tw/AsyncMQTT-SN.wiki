@@ -59,7 +59,7 @@ BroadcastPortNo=1883
     
 **step5. Invoke Gateway.**     
 >This must not be the same machine as the Client. 
-If nothing strange happened then the possibility is it is working.     
+If nothing strange happened then it is working.     
 `$ ./TomyGateway`
     
     
