@@ -1,34 +1,36 @@
-## How to build MQTT-SN Gateway.    
-#MQTT-SNゲートウェイを動かしてみよう#
-MQTT-SNの通信では **MQTT-SN**メッセージを **MQTT**メッセージ に変換してブローカーと仲介する**MQTT-SNゲートウェイ**が必要となります。　MQTT-SNクライアント(UDP)とMQTTブローカー(TCP/IP)は直接通信することはできません。 
-その２では、MQTT-SNゲートウェイを作成してクライアントとブローカー間の通信を行います。　
-さらに、シェアードメモリ上のリングバッファに出力されている通信ログをモニターしてみます。　
->RaspberryPiなどHDDのないマシンでは、ファイルをFlashメモリに作成するので、メモリの寿命を心配してSRAM上のリングバッファに書き出しています。
+## Test Using MQTT-SN Gateway   
 
-##用意するもの##
-* クライアント用LinuxマシンとC++開発環境 
-* ゲートウェイ用LinuxマシンとC++開発環境 　
-* インターネットルーター　DHCPサーバー付
+MQTT-SN requires a MQTT-SN Gateway which acts as a broker to convert MQTT-SN messages to MQTT messages. MQTT-SN client (UDP) can not communicate directly with MQTT broker(TCP/IP). In Part 3, we will created a MQTT-SN Gateway to allow communication between client and broker. We will also be monitoring transmission log, which will be output to ring buffer on shared memory.    
+Device such as RaspberryPi has no HDD, and Flash memory files has the disadvantage of memory life. To be safe, we will output to ring buffer on SRAM.    
 
-##ゲートウェイの作成##
-**step1.  ソースコードの準備**    
-**step1.  ホームディレクトリーで、Githubからライブラリーをダウンロードします。**    
->$ git clone https://github.com/ty4tw/AsyncMQTT-SN.git 
+##Things you need
+* Linux machine for a client and C++ development environment    
+* Linux machine for a gateway and C++ development environment    
 
->AsyncMQTT-SN/AsyncGateway/srcにゲートウェイのソースコードとAsyncMQTT-SN/AsyncGateway/src/libに必要なライブラリーのソースコードが入っています。
+##Build a Gateway
+**step1.  Prepare source codes**    
+>In home directory, download library from Github     
+        
+>`$ git clone https://github.com/ty4tw/AsyncMQTT-SN.git`     
 
-**step2. ソースコードをコンパイルします。**    
->`$ cd AsyncMQTT-SN/AsyncGateway`
-`$ make DEFS=-DNETWORK_UDP`
-コンパイルエラーがなければゲートウェイをコピーします。
-`$ make install`
-実行モジュール **TomyGateway** がホームディレクトリーにコピーされます。
+>You can find the source codes for Gateway in AsyncMQTT-SN/AsyncGateway/src and required library in AsyncMQTT-SN/AsyncGateway/src/lib.    
 
-**step3. ゲートウェイのコンフィグレーションファイルを作成します。**    
->コンフィグレーションファイル **/usr/local/etc/tomygateway/config/param.conf**  を作成します。
 
-```text:param.conf
+**step2. Compile source codes**   
+>`$ cd AsyncMQTT-SN/AsyncGateway`    
+>`$ make DEFS=-DNETWORK_UDP`    
+    
+>If there is no compile error, copy Gateway.
 
+>`$ make install`    
+
+>Execution module TomyGateway will be copied to the home directory.
+
+**step3. Create configuration file for Gateway**    
+>Create  **/usr/local/etc/tomygateway/config/param.conf**     
+>Contents are follows:    
+    
+>````
 BrokerName=test.mosquitto.org
 BrokerPortNo=1883
 SecureConnection=NO
@@ -45,39 +47,44 @@ BroadcastIP=225.1.1.1
 GatewayPortNo=2000
 BroadcastPortNo=1883
 ```
->**BrokerName** で使用するプローカーのドメイン名、**BrokerPortNo** でブローカーのポートを指定します。
-ブローカーとTLSで接続する場合は **BrokerPortNo**=8883 　**SecureConnection**=YES に変更します。
-StableConnection はG3モデムを使用する場合などレスポンスが遅いか不安定な場合 NO にすることで CONNECTの処理が変わります。NOにするとCONNECTに時間がかかります。
 
-**step5. リングバッファを使用するために必要なキーファイルを作成します。** 
->次の３つの空ファイルをキーファイルをとして作成します。
-1) /usr/local/etc/tomygateway/config/**rbmutex.key**
-2) /usr/local/etc/tomygateway/config/**ringbuffer.key**
-3) /usr/local/etc/tomygateway/config/**semaphore.key**
+>**BrokerName** to specify domain name for Broker, and **BrokerPortNo** for port. If Broker is connected to TLS, make BrokerPortNo=8883 and **SecureConnection=YES**. Using G3 modem or when response is slow or unstable, set **StableConnection=NO** will change the CONNECT operation.  StableConnection=NO will result in longer time to CONNECT.    
 
-**step6. ゲートウェイを起動します。** 
-ただし、クライアントとは異なるマシンで実行する必要があります。
+**step4. Create key files for ring buffer** 
+
+>Create the following 3 empty files as key files.    
+1) /usr/local/etc/tomygateway/config/**rbmutex.key**    
+2) /usr/local/etc/tomygateway/config/**ringbuffer.key**    
+3) /usr/local/etc/tomygateway/config/**semaphore.key**    
+    
+**step5. Invoke Gateway.**     
+>This must not be the same machine as the Client. 
+If nothing strange happened then the possibility is it is working.     
 `$ ./TomyGateway`
-
-異常終了しなければ、たぶん動いています。　動いていることを確認するために通信ログを見てみましょう。　
-
-
-##ログモニターの作成##
-**step1. ログモニターのコンパイル。** 
->`$ cd AsyncMQTT-SN/LogMonitor`
-`$ make`
-コンパイルエラーがなければログモニターをコピーします。
-`$ make install`
-実行モジュール **LogMonitor** がホームディレクトリーにコピーされます。
-
-**step2. ログモニターの起動。** 
->'$ sudo ./LogMonitor
-
->ログが表示されます。
+    
+    
+Check the transmission log to make sure.
 
 
-**ここで、Linuxクライアントを起動してください。　クライアント・ゲートウェイ・プローカー間で行われているメッセージ交換内容が表示されているはずです。**
+##Create Log Monitor##
+**step1. Build Log Monitor**   
+
+>`$ cd AsyncMQTT-SN/LogMonitor`    
+`$ make`    
+If there is no compile error, copy LogMonitor.
+
+>`$ make install`    
+
+>Execution module LogMonitorwill be copied to the home directory.
+
+**step2. Invoke Log Monitor**     
+
+>`$ cd 
+'$  ./LogMonitor
+
+>Log should appear.
+
+Start Linux Client at this point. You should be able to see the exchanged messages between Client, Gateway, and Broker.
+
 ![Screenshot from 2015-05-20 05:37:02.png](https://qiita-image-store.s3.amazonaws.com/0/41752/9ccc3a24-e441-e178-856d-cc523032a54e.png)
 
-
-つぎは、[**その３**](http://qiita.com/TomoakiYAMAGUCHI/items/50bfc1842d77fc8ad0fd) でArduino用のクライアントを作成し、クライアント間で通信して、LEDを点滅させてみます。
