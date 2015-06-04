@@ -1,6 +1,6 @@
 ## About Client Application Framework    
-Create the Gateway - [Let's try Asynchronous MQTT-SN ! Part 3]
-Before starting, let me briefly introduce the application structure. Structure is the same for Linux and Arduino.
+Let me briefly introduce the application structure.     
+Structure is the same for Linux and Arduino.
 
 First comes the declaration block, same as most applications.    
     
