@@ -123,8 +123,7 @@ Task1 has 2 seconds, task 2 has 20 seconds interval between executions.
 
 Define functions to be executed when the subscribed Topic is PUBLISHed. Use SUBSCRIBE_LIST to link Topics and Functions, specify QoS to PUBLISH.    
 Multiple functions are allowed.
-INDICATOR_ON(bool), SUBSCRIBE_LIST, SUB and END_OF_SUBSCRIBE_LIST are all Macro.    
-tomyAsyncClient:: (from Payload) must be used in case of Arduino.    
+INDICATOR_ON(bool), SUBSCRIBE_LIST, SUB and END_OF_SUBSCRIBE_LIST are all Macro.      
 
     /*------------------------------------------------------
      *       Tasks invoked by PUBLISH command Packet
