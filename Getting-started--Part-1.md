@@ -1,6 +1,7 @@
 ## About Client Application Framework    
 Let me briefly introduce the application structure.     
-Structure is the same for Linux and Arduino.
+Structure is the same for Linux and Arduino.    
+Source codes are Application.cpp and Application.ino in ./AsyncMQTT-SN/AsyncClient/src directory.
 
 First comes the declaration block, same as most applications.    
     
@@ -48,7 +49,7 @@ To set up for XBee, go to line 43 in MqttsnClentApp.h, and Comment Out ‘#defin
             300,            //KeepAlive
             true,           //Clean session
             false,          //EndDevice
-            "ty4tw@github/willTopic",    //WillTopic   or 0   DO NOT USE NULL STRING "" !
+            "xxxx/willTopic",    //WillTopic   or 0   DO NOT USE NULL STRING "" !
             "willMessage"   //WillMessage or 0   DO NOT USE NULL STRING "" !
         }
      };
@@ -84,7 +85,7 @@ You should replace the XXXX accordingly. The Broker we will be using is **test.m
     const char* topic2 = "xxxx/onoff/linux";    
 
 Next block define tasks, which are activated periodically, as functions.    
-Function format is: void func(void), multiple tasks are allowed.    
+Function format is void func(void), multiple tasks are allowed.    
 PUBLISH(Topic*,Payload*,QoS) can be put within a task. 
 Payload is the Class of binary data transmitted by PUBLISH messages. The format uses subset of MessagePack to compress data. Below shows how this is done:
  
