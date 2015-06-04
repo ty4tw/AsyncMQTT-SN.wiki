@@ -15,7 +15,7 @@
 >1. From the set-up, LED light on Arduino will flash, and Linux client will be ON/OFF and print out accordingly.    
 2. Gateway will output a communication log into RAM simultaneously, display the log and you should be able to understand MQTT-SN protocol more easily.    
 
-## Create Linux Client    
+## How to build Linux Client    
 ### step1. in Home Directory, download library from Github   
  
     $ git clone https://github.com/ty4tw/AsyncMQTT-SN.git  
