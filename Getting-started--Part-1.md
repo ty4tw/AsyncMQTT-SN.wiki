@@ -1,13 +1,13 @@
 ## About Client Application Framework    
-Let me briefly introduce the application structure.     
-Structure is the same for Linux and Arduino.    
-Source codes are Application.cpp and Application.ino in ./AsyncMQTT-SN/AsyncClient/src directory.
+Let me briefly introduce the client application structure.     
+Structures are the same for Linux and Arduino applications.    
+Source codes Application.cpp and Application.ino are in ./AsyncMQTT-SN/AsyncClient/src directory.
 
 First comes the declaration block, same as most applications.    
     
     #ifdef ARDUINO`
-    #include <lib/MqttsnClientApp.h>
-    #include <lib/MqttsnClient.h>
+    #include <MqttsnClientApp.h>
+    #include <MqttsnClient.h>
     #include <SPI.h>
     #include <Ethernet.h>
     #include <EthernetUdp.h>
