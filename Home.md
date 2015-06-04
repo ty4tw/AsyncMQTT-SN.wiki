@@ -9,9 +9,9 @@ Paho provides primitive and general functions, whereas this library provides **a
 Non Blocking I/O enables asynchronous communication. While **PUBLISH** to transmit data, at the same time the subscribed  topic got executed when PUBLISH takes place. This also works on Arduino Ethernet (Flash 30KB, RAM 2KB) and Arduino with XBee as well.        
 
      
-*  [Getting started Part 1](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-1) :  How to build Asynchronous MQTT-SN Linux Client over UDP.    
-*  [Getting started Part 2](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-2) :  About Client Application Framework.    
-*  [Getting started Part 3](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-3) :  How to build MQTT-SN Gateway.    
+*  [Getting started Part 1](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-1) :  How to build a Asynchronous MQTT-SN Linux Client over UDP.    
+*  [Getting started Part 2](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-2) :  About a Client Application Framework.    
+*  [Getting started Part 3](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-3) :  How to build a MQTT-SN Gateway.    
 
 ------------     
 
