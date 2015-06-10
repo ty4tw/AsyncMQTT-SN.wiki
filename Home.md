@@ -11,7 +11,7 @@ Non Blocking I/O enables asynchronous communication. While **PUBLISH** to transm
      
 *  [Getting started Part 1](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started--Part-1) :   About a Client Application Framework.   
 *  [Getting started Part 2](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-2) :  How to build a MQTT-SN Linux Client over UDP. 
-*  [Getting started Part 3](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started-Part-3) :  How to build a MQTT-SN Gateway.    
+*  [Getting started Part 3](https://github.com/ty4tw/AsyncMQTT-SN/wiki/Getting-started--Part-3) :  How to build a MQTT-SN Gateway.    
 
 ------------     
 
