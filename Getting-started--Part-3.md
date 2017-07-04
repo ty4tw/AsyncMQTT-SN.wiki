@@ -3,11 +3,11 @@
 **MQTT-SN** requires a MQTT-SN Gateway which acts as a protocol converter to convert **MQTT-SN messages to MQTT messages**. MQTT-SN client (UDP) can not communicate directly with MQTT broker(TCP/IP). In Part 3, we will created a MQTT-SN Gateway to allow communication between client and broker. We will also be monitoring transmission log, which will be output to ring buffer on shared memory.    
 Device such as RaspberryPi has no HDD, and Flash memory files has the disadvantage of memory life. To be safe, we will output to ring buffer on SRAM.    
 
-##What you need
+## What you need
 * Linux machine for a client and C++ development environment    
 * Linux machine for a gateway and C++ development environment    
 
-##Build a Gateway
+## Build a Gateway
 **step1.  Prepare source codes**    
 >In home directory, download library from Github     
         
@@ -30,7 +30,7 @@ Device such as RaspberryPi has no HDD, and Flash memory files has the disadvanta
 >Create  **/usr/local/etc/tomygateway/config/param.conf**     
 >Contents are follows:    
     
->````
+```
 BrokerName=test.mosquitto.org
 BrokerPortNo=1883
 SecureConnection=NO
@@ -66,7 +66,7 @@ If nothing strange happened then it is working.
 Check the transmission log to make sure.
 
 
-##Create Log Monitor##
+## Create Log Monitor
 **step1. Build Log Monitor**   
 
 >`$ cd AsyncMQTT-SN/LogMonitor`    
